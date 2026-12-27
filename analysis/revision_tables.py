@@ -165,6 +165,44 @@ def cost(root):
                  "Distinct pools hold at most $B-1$ images, so pool 511 appears only at $B \\geq 512$.")
 
 
+SNAPS = [("cifar100", 10), ("cifar100", 50), ("cifar100", 100), ("stl10", 10), ("stl10", 50)]
+
+
+def screen_rows(root):
+    out = []
+    for d, ep in SNAPS:
+        stem = root / f"logs/revision/c6/c6_{d}_simclr_seed0_ep{ep:03d}"
+        man = json.loads(stem.with_suffix(".manifest.json").read_text())
+        if man["status"] != "complete":
+            raise ValueError(f"{stem}: screen not complete")
+        rows = [json.loads(line) for line in stem.with_suffix(".jsonl").read_text().splitlines()]
+        for s in man["screen"]:
+            sub = [r for r in rows if r["K"] == s["K"]]
+            out.append({"d": d, "ep": ep, "K": s["K"], "greedy": -np.mean([r["greedy_fitness"] for r in sub]),
+                        "swarm": -np.mean([r["swarm_fitness"] for r in sub]), "gain": s["normalized_gain"],
+                        "passes": s["passes_practical_screen"], "wins": sum(r["fitness_reduction"] > 1e-9 for r in sub),
+                        "n": len(sub), "fnr_g": np.mean([r["greedy_fnr"] for r in sub]),
+                        "fnr_s": np.mean([r["swarm_fnr"] for r in sub])})
+    return out
+
+
+def screen(root):
+    body = []
+    for r in sorted(screen_rows(root), key=lambda r: (r["K"], r["d"], r["ep"])):
+        body.append(f"{DNAME[r['d']]}, epoch {r['ep']} & {r['K']} & {r['greedy']:.3f} & {r['swarm']:.3f} & "
+                    f"{r['swarm'] - r['greedy']:.3f} & {100 * r['gain']:.1f} & {'yes' if r['passes'] else 'no'} & "
+                    f"{100 * r['fnr_g']:.1f} / {100 * r['fnr_s']:.1f}")
+    return table("tab:rev_screen", "Where the swarm could help: greedy start and swarm on frozen embeddings with the whole "
+                 "batch as the pool (all $P=510$ other views at $B=256$, so both views of each image), 30 seeds and 50 anchors per "
+                 "snapshot. Scores are $F$ of "
+                 "\\eqref{eq:score} (higher is better). Relative gain is the mean score gain divided by the mean absolute "
+                 "greedy score (at least 1); the pre-set screen passes at 10\\%. The last column is the share of false "
+                 "negatives in the selected sets (greedy / swarm), counted with labels after the search.",
+                 "lrrrrrcr", "Snapshot & $K$ & Greedy & Swarm & Gain & Rel.\\ (\\%) & Passes & FN (\\%)", body,
+                 "At $K=64$ the greedy score is close to zero, so the relative gain overstates the change; "
+                 "compare the absolute gains.").replace("\\small\n", "\\small\n\\setlength{\\tabcolsep}{4pt}\n", 1)
+
+
 def numbers(c8, vals, root) -> str:
     n = {}
     for (d, m), x in vals.items():
@@ -199,6 +237,18 @@ def numbers(c8, vals, root) -> str:
             key = f"cost.{r['method']}.b{r['batch_size']}.p{r['pool_size']}"
             n[key + ".ms"] = f"{float(r['ms_mean']):.0f}"
             n[key + ".mib"] = f"{float(r['peak_gpu_mib']):.0f}"
+    sr = screen_rows(root)
+    for K in (32, 64):
+        sub = [r for r in sr if r["K"] == K]
+        gains = [r["swarm"] - r["greedy"] for r in sub]
+        n[f"e4.k{K}.pass"] = str(sum(r["passes"] for r in sub))
+        n[f"e4.k{K}.gainmin"], n[f"e4.k{K}.gainmax"] = f"{min(gains):.2f}", f"{max(gains):.2f}"
+        n[f"e4.k{K}.relmin"], n[f"e4.k{K}.relmax"] = f"{100 * min(r['gain'] for r in sub):.1f}", f"{100 * max(r['gain'] for r in sub):.1f}"
+        n[f"e4.k{K}.winmin"] = str(min(r["wins"] for r in sub))
+        for r in sub:
+            key = f"e4.{r['d']}.ep{r['ep']}.k{K}"
+            n[key + ".fnrg"], n[key + ".fnrs"] = f"{100 * r['fnr_g']:.1f}", f"{100 * r['fnr_s']:.1f}"
+    n["e4.n"] = str(sr[0]["n"])
     for k, v in list(n.items()):
         if k.startswith(("diff.", "dclsel.", "abl.")) and not k.startswith(("dclsel.lo", "dclsel.hi")):
             n[k + ".abs"] = v.lstrip("+-")
@@ -223,7 +273,8 @@ def main():
     main_tex, vals, csv_rows = main_results(c8, args.root)
     parts = {"main_results": main_tex, "paired_differences": paired(c8), "dcl_selection": dcl_gain(vals, rng),
              "topk_collapse": collapse(c8, args.root), "ablation": ablation(args.root),
-             "long_training": long_runs(args.root), "selector_cost": cost(args.root)}
+             "long_training": long_runs(args.root), "selector_cost": cost(args.root),
+             "swarm_screen": screen(args.root)}
     for name, tex in parts.items():
         (out / f"{name}.tex").write_text(tex)
     (out / "numbers.tex").write_text(numbers(c8, vals, args.root))

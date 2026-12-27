@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Where the swarm could help: greedy start and swarm on frozen embeddings with the whole batch as the pool (all $P=510$ other views at $B=256$, so both views of each image), 30 seeds and 50 anchors per snapshot. Scores are $F$ of \eqref{eq:score} (higher is better). Relative gain is the mean score gain divided by the mean absolute greedy score (at least 1); the pre-set screen passes at 10\%. The last column is the share of false negatives in the selected sets (greedy / swarm), counted with labels after the search.}\label{tab:rev_screen}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrcr}
+\toprule
+Snapshot & $K$ & Greedy & Swarm & Gain & Rel.\ (\%) & Passes & FN (\%) \\
+\midrule
+CIFAR-100, epoch 10 & 32 & 7.149 & 7.171 & 0.022 & 0.3 & no & 2.1 / 2.1 \\
+CIFAR-100, epoch 50 & 32 & 4.573 & 4.736 & 0.163 & 3.6 & no & 3.4 / 3.2 \\
+CIFAR-100, epoch 100 & 32 & 3.224 & 3.577 & 0.353 & 10.9 & yes & 4.0 / 3.6 \\
+STL-10, epoch 10 & 32 & 7.051 & 7.154 & 0.103 & 1.5 & no & 31.4 / 30.0 \\
+STL-10, epoch 50 & 32 & 3.042 & 3.644 & 0.601 & 19.8 & yes & 39.9 / 31.5 \\
+CIFAR-100, epoch 10 & 64 & $-$1.147 & $-$0.836 & 0.310 & 22.3 & yes & 2.1 / 1.9 \\
+CIFAR-100, epoch 50 & 64 & $-$1.500 & $-$0.451 & 1.049 & 67.4 & yes & 2.3 / 1.9 \\
+CIFAR-100, epoch 100 & 64 & $-$1.976 & $-$0.313 & 1.663 & 83.9 & yes & 2.7 / 1.2 \\
+STL-10, epoch 10 & 64 & $-$1.410 & $-$0.325 & 1.085 & 55.2 & yes & 27.5 / 21.1 \\
+STL-10, epoch 50 & 64 & $-$3.113 & $-$0.281 & 2.832 & 91.0 & yes & 28.9 / 11.6 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize At $K=64$ the greedy score is close to zero, so the relative gain overstates the change; compare the absolute gains.
+\end{table}
