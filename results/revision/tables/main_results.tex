@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Linear-probe top-1 accuracy (\%), mean $\pm$ standard deviation over 5 seeds. All methods use ResNet-18, batch 256 and the same training schedule. Best per dataset in bold.}\label{tab:rev_main}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & CIFAR-10 & CIFAR-100 & STL-10 & Mean \\
+\midrule
+DCL + our selection & \textbf{85.38 $\pm$ 0.15} & \textbf{52.68 $\pm$ 0.13} & 78.64 $\pm$ 0.28 & 72.23 \\
+DCL & 84.86 $\pm$ 0.17 & 52.01 $\pm$ 0.15 & \textbf{78.66 $\pm$ 0.13} & 71.84 \\
+BPSO-CNPM & 84.90 $\pm$ 0.12 & 51.94 $\pm$ 0.16 & 78.15 $\pm$ 0.19 & 71.66 \\
+Greedy start (swarm off) & 85.04 $\pm$ 0.17 & 51.92 $\pm$ 0.27 & 78.14 $\pm$ 0.26 & 71.70 \\
+MoCHi & 84.45 $\pm$ 0.13 & 51.08 $\pm$ 0.08 & 77.92 $\pm$ 0.17 & 71.15 \\
+FNC & 84.36 $\pm$ 0.15 & 50.73 $\pm$ 0.20 & 77.72 $\pm$ 0.17 & 70.93 \\
+SimCLR (510 negatives) & 84.18 $\pm$ 0.23 & 50.53 $\pm$ 0.23 & 77.72 $\pm$ 0.14 & 70.81 \\
+Random-$K$ (weight 16) & 83.83 $\pm$ 0.18 & 49.88 $\pm$ 0.19 & 77.32 $\pm$ 0.43 & 70.34 \\
+HCL & 81.52 $\pm$ 0.29 & 50.67 $\pm$ 0.06 & 75.18 $\pm$ 0.25 & 69.12 \\
+Top-$K$ (weight 16) & 55.18 $\pm$ 29.04 & 30.42 $\pm$ 22.57 & 75.77 $\pm$ 0.75 & 53.79 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Effect of our negative selection on DCL: DCL trained on the 32 selected negatives minus DCL on all 510 negatives (linear-probe points, paired by seed).}\label{tab:rev_dcl_sel}
+\small
+\begin{tabular}{lrcc}
+\toprule
+Dataset & Difference & 95\% interval & Seeds ahead \\
+\midrule
+CIFAR-10 & +0.52 & [+0.41, +0.64] & 5 of 5 \\
+CIFAR-100 & +0.67 & [+0.55, +0.77] & 5 of 5 \\
+STL-10 & $-$0.02 & [$-$0.28, +0.29] & 2 of 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
