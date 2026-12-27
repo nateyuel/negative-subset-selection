@@ -73,7 +73,7 @@ env["GIT_CONFIG_VALUE_0"] = (
 # Clone private repository
 subprocess.run([
     "git", "clone",
-    "https://github.com/nateyuel/ST-AI-2026-A2-Group03-BPSO-CNPM.git",
+    "https://github.com/nateyuel/negative-subset-selection.git",
     "/tmp/BPSO-CNPM"
 ], env=env, check=True)
 

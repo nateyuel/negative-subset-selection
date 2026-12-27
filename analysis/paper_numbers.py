@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write LaTeX macros for every result number quoted in the Introduction and Abstract.
 
-Run from the Assignment 2 working folder:
+Run from the folder that contains the repository:
 
     python -m analysis.paper_numbers
 

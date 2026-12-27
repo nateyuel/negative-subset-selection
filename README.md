@@ -1,6 +1,6 @@
-# BPSO-CNPM: Combinatorial Negative Pair Mining in Contrastive Representation Learning
+# False-Negative-Aware Negative Subset Selection for Contrastive Learning
 
-AAU SITE | Selected Topics in AI (`ST-AI-2026`) | Assignment 2, Part 2 (Group 03).
+Code, configurations and logs for the paper "False-Negative-Aware Negative Subset Selection for Contrastive Learning: A Binary-Swarm Study". The selection method is called BPSO-CNPM in the code.
 
 ## Repository Layout
 
