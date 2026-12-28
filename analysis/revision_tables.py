@@ -257,8 +257,8 @@ def numbers(c8, vals, root) -> str:
     for r in rows:
         if r["dataset"] == "cifar100" and r["method"] in ("bpso", "greedy"):
             key = f"cost.{r['method']}.b{r['batch_size']}.p{r['pool_size']}"
-            n[key + ".ms"] = f"{float(r['ms_mean']):.0f}"
-            n[key + ".mib"] = f"{float(r['peak_gpu_mib']):.0f}"
+            n[key + ".ms"] = f"{float(r['ms_mean']):,.0f}"
+            n[key + ".mib"] = f"{float(r['peak_gpu_mib']):,.0f}"
     sr = screen_rows(root)
     for K in (32, 64):
         sub = [r for r in sr if r["K"] == K]
@@ -266,11 +266,11 @@ def numbers(c8, vals, root) -> str:
         n[f"e4.k{K}.pass"] = str(sum(r["passes"] for r in sub))
         n[f"e4.k{K}.gainmin"], n[f"e4.k{K}.gainmax"] = f"{min(gains):.2f}", f"{max(gains):.2f}"
         n[f"e4.k{K}.relmin"], n[f"e4.k{K}.relmax"] = f"{100 * min(r['gain'] for r in sub):.1f}", f"{100 * max(r['gain'] for r in sub):.1f}"
-        n[f"e4.k{K}.winmin"] = str(min(r["wins"] for r in sub))
+        n[f"e4.k{K}.winmin"] = f"{min(r['wins'] for r in sub):,}"
         for r in sub:
             key = f"e4.{r['d']}.ep{r['ep']}.k{K}"
             n[key + ".fnrg"], n[key + ".fnrs"] = f"{100 * r['fnr_g']:.1f}", f"{100 * r['fnr_s']:.1f}"
-    n["e4.n"] = str(sr[0]["n"])
+    n["e4.n"] = f"{sr[0]['n']:,}"
     for k, v in list(n.items()):
         if k.startswith(("diff.", "dclsel.", "abl.")) and not k.startswith(("dclsel.lo", "dclsel.hi")):
             n[k + ".abs"] = v.lstrip("+-")
