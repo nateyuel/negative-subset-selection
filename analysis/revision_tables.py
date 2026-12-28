@@ -128,20 +128,29 @@ def ablation(root):
                  "Pool 255 is the largest pool of distinct images at batch 256.")
 
 
-def long_runs(root):
-    body = []
-    for m, tag, short in (("simclr", "simclr_ep200", "simclr"), ("dcl", "dcl_ep200", "dcl"), ("bpso", "bpso_ep200", "bpso_cnpm")):
+LONG = (("simclr", "simclr_ep200", "simclr", "revision/simclr"), ("dcl", "dcl_ep200", "dcl", "revision/dcl"),
+        ("bpso", "bpso_ep200", "bpso_cnpm", "final/bpso"))
+
+
+def long_values(root):
+    out = {}
+    for m, tag, short, base in LONG:
         files = sorted((root / f"logs/revision/{tag}").glob(f"cifar100_{short}_seed*.jsonl"))
-        lps200 = [final(f, 200)["lp"] for f in files]
-        seeds = [int(f.stem.rsplit("seed", 1)[1]) for f in files]
-        if m == "bpso":
-            d100 = [root / f"logs/final/bpso/cifar100_bpso_cnpm_seed{s}.jsonl" for s in seeds]
-        elif m == "dcl":
-            d100 = [root / f"logs/revision/dcl/cifar100_dcl_seed{s}.jsonl" for s in seeds]
-        else:
-            d100 = [root / f"logs/revision/simclr/cifar100_simclr_seed{s}.jsonl" for s in seeds]
-        lps100 = [final(p, 100)["lp"] for p in d100]
-        body.append(f"{LABEL[m]} & {len(files)} & {ms(lps100)} & {ms(lps200)}")
+        for f in files:
+            s = int(f.stem.rsplit("seed", 1)[1])
+            p100 = root / f"logs/{base}/cifar100_{short}_seed{s}.jsonl"
+            if not p100.exists():
+                p100 = root / f"logs/revision/{m}/cifar100_{short}_seed{s}.jsonl"
+            out[m, s] = (final(p100, 100)["lp"], final(f, 200)["lp"])
+    return out
+
+
+def long_runs(root):
+    v = long_values(root)
+    body = []
+    for m, *_ in LONG:
+        seeds = sorted(s for mm, s in v if mm == m)
+        body.append(f"{LABEL[m]} & {len(seeds)} & {ms([v[m, s][0] for s in seeds])} & {ms([v[m, s][1] for s in seeds])}")
     return table("tab:rev_long", "CIFAR-100 with longer training: linear-probe accuracy (\\%) after 100 and 200 epochs "
                  "on the same seeds.", "lcrr", "Method & Seeds & 100 epochs & 200 epochs", body)
 
@@ -227,10 +236,23 @@ def numbers(c8, vals, root) -> str:
         files = sorted((root / f"logs/e6/e6_cifar100_{tag}").glob("cifar100_bpso_cnpm_seed*.jsonl"))
         d = [final(f, 100)["lp"] - base[int(f.stem.rsplit("seed", 1)[1])] for f in files]
         n[f"abl.{tag}"] = f"{np.mean(d):+.2f}"
-    for tag, short in (("simclr_ep200", "simclr"), ("dcl_ep200", "dcl"), ("bpso_ep200", "bpso_cnpm")):
-        files = sorted((root / f"logs/revision/{tag}").glob(f"cifar100_{short}_seed*.jsonl"))
-        n[f"long.{tag}"] = f"{np.mean([final(f, 200)['lp'] for f in files]):.2f}"
-        n[f"long.{tag}.seeds"] = str(len(files))
+    lv = long_values(root)
+    for m, tag, *_ in LONG:
+        seeds = sorted(s for mm, s in lv if mm == m)
+        n[f"long.{tag}"] = f"{np.mean([lv[m, s][1] for s in seeds]):.2f}"
+        n[f"long.{tag}.seeds"] = str(len(seeds))
+    rng200 = np.random.default_rng(0)
+    for other in ("simclr", "dcl"):
+        seeds = sorted(s for mm, s in lv if mm == "bpso" and (other, s) in lv)
+        d = np.array([lv["bpso", s][1] - lv[other, s][1] for s in seeds])
+        b = d[rng200.integers(0, len(d), (10000, len(d)))].mean(1)
+        n[f"long.diff.{other}"] = f"{d.mean():+.2f}"
+        n[f"long.diff.{other}.abs"] = f"{abs(d.mean()):.2f}"
+        n[f"long.lo.{other}"], n[f"long.hi.{other}"] = f"{np.quantile(b, .025):+.2f}", f"{np.quantile(b, .975):+.2f}"
+        n[f"long.ahead.{other}"] = str(int((d > 0).sum()))
+        n[f"long.behind.{other}"] = str(int((d < 0).sum()))
+        n[f"long.gain.{other}"] = f"{np.mean([lv[other, s][1] - lv[other, s][0] for s in seeds]):.1f}"
+    n["long.gain.bpso"] = f"{np.mean([lv['bpso', s][1] - lv['bpso', s][0] for s in sorted(s for mm, s in lv if mm == 'bpso')]):.1f}"
     rows = list(csv.DictReader((root / "logs/revision/selector_cost/summary.csv").open()))
     for r in rows:
         if r["dataset"] == "cifar100" and r["method"] in ("bpso", "greedy"):
