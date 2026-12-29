@@ -6,46 +6,46 @@
 \toprule
 Compared with & Difference & 95\% interval & Effect \\
 \midrule
-\multicolumn{4}{l}{\textit{CIFAR-10}} \\
-\quad DCL + our selection & $-$0.48 & [$-$0.63, $-$0.33] & $-$1.00 \\
-\quad DCL & +0.04 & [$-$0.12, +0.20] & +0.40 \\
-\quad Initialization only (swarm off) & $-$0.13 & [$-$0.21, $-$0.05] & $-$0.87 \\
-\quad MoCHi & +0.46 & [+0.33, +0.63] & +1.00 \\
-\quad FNC & +0.55 & [+0.46, +0.63] & +1.00 \\
-\quad SimCLR (510 negatives) & +0.72 & [+0.46, +0.92] & +1.00 \\
-\quad Random-$K$ (weight 16) & +1.07 & [+0.86, +1.30] & +1.00 \\
-\quad HCL & +3.38 & [+3.11, +3.72] & +1.00 \\
-\quad Top-$K$ (weight 16) & +29.72 & [+7.52, +51.93] & +1.00 \\
-\multicolumn{4}{l}{\textit{CIFAR-100}} \\
-\quad DCL + our selection & $-$0.74 & [$-$0.89, $-$0.59] & $-$1.00 \\
-\quad DCL & $-$0.07 & [$-$0.23, +0.09] & $-$0.47 \\
-\quad Initialization only (swarm off) & +0.03 & [$-$0.25, +0.34] & +0.07 \\
-\quad MoCHi & +0.86 & [+0.71, +1.04] & +1.00 \\
-\quad FNC & +1.22 & [+0.96, +1.44] & +1.00 \\
-\quad SimCLR (510 negatives) & +1.42 & [+1.18, +1.65] & +1.00 \\
-\quad Random-$K$ (weight 16) & +2.06 & [+1.86, +2.26] & +1.00 \\
-\quad HCL & +1.28 & [+1.15, +1.47] & +1.00 \\
-\quad Top-$K$ (weight 16) & +21.52 & [+4.47, +38.58] & +1.00 \\
-\multicolumn{4}{l}{\textit{STL-10}} \\
-\quad DCL + our selection & $-$0.49 & [$-$0.82, $-$0.16] & $-$1.00 \\
-\quad DCL & $-$0.51 & [$-$0.63, $-$0.38] & $-$1.00 \\
-\quad Initialization only (swarm off) & +0.01 & [$-$0.16, +0.22] & $-$0.20 \\
-\quad MoCHi & +0.23 & [+0.08, +0.39] & +0.87 \\
-\quad FNC & +0.43 & [+0.26, +0.56] & +1.00 \\
-\quad SimCLR (510 negatives) & +0.42 & [+0.26, +0.69] & +1.00 \\
-\quad Random-$K$ (weight 16) & +0.83 & [+0.46, +1.17] & +1.00 \\
-\quad HCL & +2.97 & [+2.86, +3.12] & +1.00 \\
-\quad Top-$K$ (weight 16) & +2.37 & [+1.78, +2.94] & +1.00 \\
-\multicolumn{4}{l}{\textit{Overall (mean of the three datasets)}} \\
-\quad DCL + our selection & $-$0.57 & [$-$0.70, $-$0.44] & -- \\
-\quad DCL & $-$0.18 & [$-$0.26, $-$0.09] & -- \\
-\quad Initialization only (swarm off) & $-$0.03 & [$-$0.15, +0.09] & -- \\
-\quad MoCHi & +0.51 & [+0.42, +0.61] & -- \\
-\quad FNC & +0.73 & [+0.62, +0.83] & -- \\
-\quad SimCLR (510 negatives) & +0.85 & [+0.72, +0.99] & -- \\
-\quad Random-$K$ (weight 16) & +1.32 & [+1.16, +1.47] & -- \\
-\quad HCL & +2.54 & [+2.43, +2.67] & -- \\
-\quad Top-$K$ (weight 16) & +17.87 & [+8.44, +27.63] & -- \\
+\multicolumn{4}{@{}l}{\textit{CIFAR-10}} \\
+DCL + our selection & $-$0.48 & [$-$0.63, $-$0.33] & $-$1.00 \\
+DCL & +0.04 & [$-$0.12, +0.20] & +0.40 \\
+Initialization only (swarm off) & $-$0.13 & [$-$0.21, $-$0.05] & $-$0.87 \\
+MoCHi & +0.46 & [+0.33, +0.63] & +1.00 \\
+FNC & +0.55 & [+0.46, +0.63] & +1.00 \\
+SimCLR (510 negatives) & +0.72 & [+0.46, +0.92] & +1.00 \\
+Random-$K$ (weight 16) & +1.07 & [+0.86, +1.30] & +1.00 \\
+HCL & +3.38 & [+3.11, +3.72] & +1.00 \\
+Top-$K$ (weight 16) & +29.72 & [+7.52, +51.93] & +1.00 \\
+\multicolumn{4}{@{}l}{\textit{CIFAR-100}} \\
+DCL + our selection & $-$0.74 & [$-$0.89, $-$0.59] & $-$1.00 \\
+DCL & $-$0.07 & [$-$0.23, +0.09] & $-$0.47 \\
+Initialization only (swarm off) & +0.03 & [$-$0.25, +0.34] & +0.07 \\
+MoCHi & +0.86 & [+0.71, +1.04] & +1.00 \\
+FNC & +1.22 & [+0.96, +1.44] & +1.00 \\
+SimCLR (510 negatives) & +1.42 & [+1.18, +1.65] & +1.00 \\
+Random-$K$ (weight 16) & +2.06 & [+1.86, +2.26] & +1.00 \\
+HCL & +1.28 & [+1.15, +1.47] & +1.00 \\
+Top-$K$ (weight 16) & +21.52 & [+4.47, +38.58] & +1.00 \\
+\multicolumn{4}{@{}l}{\textit{STL-10}} \\
+DCL + our selection & $-$0.49 & [$-$0.82, $-$0.16] & $-$1.00 \\
+DCL & $-$0.51 & [$-$0.63, $-$0.38] & $-$1.00 \\
+Initialization only (swarm off) & +0.01 & [$-$0.16, +0.22] & $-$0.20 \\
+MoCHi & +0.23 & [+0.08, +0.39] & +0.87 \\
+FNC & +0.43 & [+0.26, +0.56] & +1.00 \\
+SimCLR (510 negatives) & +0.42 & [+0.26, +0.69] & +1.00 \\
+Random-$K$ (weight 16) & +0.83 & [+0.46, +1.17] & +1.00 \\
+HCL & +2.97 & [+2.86, +3.12] & +1.00 \\
+Top-$K$ (weight 16) & +2.37 & [+1.78, +2.94] & +1.00 \\
+\multicolumn{4}{@{}l}{\textit{Overall (mean of the three datasets)}} \\
+DCL + our selection & $-$0.57 & [$-$0.70, $-$0.44] & -- \\
+DCL & $-$0.18 & [$-$0.26, $-$0.09] & -- \\
+Initialization only (swarm off) & $-$0.03 & [$-$0.15, +0.09] & -- \\
+MoCHi & +0.51 & [+0.42, +0.61] & -- \\
+FNC & +0.73 & [+0.62, +0.83] & -- \\
+SimCLR (510 negatives) & +0.85 & [+0.72, +0.99] & -- \\
+Random-$K$ (weight 16) & +1.32 & [+1.16, +1.47] & -- \\
+HCL & +2.54 & [+2.43, +2.67] & -- \\
+Top-$K$ (weight 16) & +17.87 & [+8.44, +27.63] & -- \\
 \bottomrule
 \end{tabular}
 \par\smallskip\footnotesize With five pairs, the exact two-sided signed-rank test cannot give $p<0.05$ (smallest possible $p = 0.0625$), so we report intervals and effect sizes.

@@ -65,12 +65,12 @@ def paired(c8):
     ov = {o["baseline"]: o for o in c8["overall"]}
     body = []
     for d in (*DATASETS, "overall"):
-        body.append(f"\\multicolumn{{4}}{{l}}{{\\textit{{{DNAME.get(d, 'Overall (mean of the three datasets)')}}}}}")
+        body.append(f"\\multicolumn{{4}}{{@{{}}l}}{{\\textit{{{DNAME.get(d, 'Overall (mean of the three datasets)')}}}}}")
         for m in order:
             r = get[d, m] if d != "overall" else ov[m]
             lo, hi = r["ci95_percentile"]
             effect = f"{r['rank_biserial']:+.2f}" if d != "overall" else "--"
-            body.append(f"\\quad {LABEL[m]} & {r['mean_difference']:+.2f} & [{lo:+.2f}, {hi:+.2f}] & {effect}")
+            body.append(f"{LABEL[m]} & {r['mean_difference']:+.2f} & [{lo:+.2f}, {hi:+.2f}] & {effect}")
     return table("tab:rev_paired", "BPSO-CNPM minus each method in linear-probe accuracy (points), paired by seed "
                  "(5 seeds per dataset), with 95\\% percentile-bootstrap intervals and the rank-biserial effect size "
                  "($+1$: BPSO-CNPM ahead in all five seeds). The overall rows average the three dataset differences and "
