@@ -333,7 +333,7 @@ def plot_search(curves, finals, out_dir):
     fig, grid = plt.subplots(2, 2, figsize=(8.6, 5.9), height_ratios=(1.25, 1))
     axes = grid[0]
     labels = [("bpso_cnpm", "BPSO-CNPM"), ("simulated_annealing", "Simulated annealing"), ("binary_ga", "Binary GA"),
-              ("window_topk", "Greedy start"), ("random_k", "Random search"), ("vanilla_bpso", "Vanilla BPSO")]
+              ("window_topk", "Greedy pick"), ("random_k", "Random search"), ("vanilla_bpso", "Vanilla BPSO")]
     for ax, case, title in zip(axes, (("cifar100", 100), ("stl10", 50)), ("CIFAR-100, epoch 100", "STL-10, epoch 50")):
         for m, label in labels:
             xs, ys, es = [], [], []
@@ -352,7 +352,7 @@ def plot_search(curves, finals, out_dir):
         ax.set_title(title); ax.set_xlabel("Score evaluations per anchor"); ax.set_xlim(0, 1000); ax.grid(alpha=0.25)
     axes[0].set_ylabel("Best score $F$ (higher is better)")
     boxes = [("bpso_cnpm", "BPSO-CNPM"), ("simulated_annealing", "Simulated\nannealing"), ("binary_ga", "Binary\nGA"),
-             ("window_topk", "Greedy\nstart"), ("topk", "Top-K")]
+             ("window_topk", "Greedy\npick"), ("topk", "Top-K")]
     for ax, case in zip(grid[1], (("cifar100", 100), ("stl10", 50))):
         drawn = ax.boxplot([finals[case][m] for m, _ in boxes], patch_artist=True, widths=0.55,
                            medianprops={"color": "black"}, flierprops={"markersize": 3})

@@ -1,10 +1,10 @@
 \begin{table}[t]
 \centering
-\caption{Selector cost with the final score on a Tesla T4 (CIFAR-100 embeddings; STL-10 times differ by a median of 1\% and at most 8\% for BPSO-CNPM and greedy). Mean time per call over 30 timed calls after 10 warm-up calls, and peak allocated GPU memory for BPSO-CNPM (MiB). Times are in milliseconds. Top-$K$ and Random-$K$ do not use a pool.}\label{tab:rev_cost}
+\caption{Selector cost with the final score on a Tesla T4 (CIFAR-100 embeddings; STL-10 times differ by a median of 1\% and at most 8\% for BPSO-CNPM and initialization only). Mean time per call over 30 timed calls after 10 warm-up calls, and peak allocated GPU memory for BPSO-CNPM (MiB). Times are in milliseconds. Top-$K$ and Random-$K$ do not use a pool.}\label{tab:rev_cost}
 \small
 \begin{tabular}{rrrrrrrr}
 \toprule
-$B$ & $P$ & $K$ & BPSO & Greedy & Top-$K$ & Random-$K$ & Memory \\
+$B$ & $P$ & $K$ & BPSO & Init.\ only & Top-$K$ & Random-$K$ & Memory \\
 \midrule
 256 & 24 & 4 & 44.8 & 4.2 & 0.29 & 0.25 & 27 \\
 256 & 128 & 32 & 205.9 & 16.2 & 0.29 & 0.25 & 377 \\

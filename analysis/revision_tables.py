@@ -13,7 +13,7 @@ import yaml
 
 DATASETS = ("cifar10", "cifar100", "stl10")
 DNAME = {"cifar10": "CIFAR-10", "cifar100": "CIFAR-100", "stl10": "STL-10"}
-LABEL = {"bpso": "BPSO-CNPM", "greedy": "Greedy start (swarm off)", "dcl_selected": "DCL + our selection",
+LABEL = {"bpso": "BPSO-CNPM", "greedy": "Initialization only (swarm off)", "dcl_selected": "DCL + our selection",
          "dcl": "DCL", "hcl": "HCL", "fnc": "FNC", "mochi": "MoCHi", "topk_w16": "Top-$K$ (weight 16)",
          "random_k": "Random-$K$ (weight 16)", "simclr": "SimCLR (510 negatives)"}
 ORDER = ["dcl_selected", "dcl", "bpso", "greedy", "mochi", "fnc", "simclr", "random_k", "hcl", "topk_w16"]
@@ -103,7 +103,7 @@ def collapse(c8, root):
                  "lrrrrr", "Dataset & Seed 0 & Seed 1 & Seed 2 & Seed 3 & Seed 4", body)
 
 
-E6 = [("Final setting, greedy start", None), ("Loss weight 1", "weight1"), ("Loss weight 4", "weight4"),
+E6 = [("Final setting, initialization only", None), ("Loss weight 1", "weight1"), ("Loss weight 4", "weight4"),
       ("Mask off", "mask_off"), ("No diversity term ($\\lambda_{\\mathrm{div}}=0$)", "ldiv0"),
       ("$K=8$, pool 128", "p128_k8"), ("$K=16$, pool 128", "p128_k16"), ("$K=64$, pool 128", "p128_k64"),
       ("$K=32$, pool 255", "p256_k32"), ("$K=128$, pool 255", "p256_k128")]
@@ -121,7 +121,7 @@ def ablation(root):
             lps = [final(f, 100)["lp"] for f in files]
         diff = np.mean([lp - base[s] for lp, s in zip(lps, seeds)]) if tag else 0.0
         body.append(f"{name} & {len(seeds)} & {ms(lps)} & {'--' if tag is None else f'{diff:+.2f}'}")
-    return table("tab:rev_ablation", "CIFAR-100 ablation. Each row changes one setting of the final method (greedy start, "
+    return table("tab:rev_ablation", "CIFAR-100 ablation. Each row changes one setting of the final method (initialization only, "
                  "pool 128, $K=32$, loss weight 16, mask on, $\\lambda_{\\mathrm{div}}=0.05$). The last column is the "
                  "mean paired difference to the final setting on the same seeds.",
                  "lcrr", "Setting & Seeds & Linear probe (\\%) & Difference", body,
@@ -168,9 +168,9 @@ def cost(root):
                     f"{float(g('topk')['ms_mean']):.2f} & {float(g('random_k')['ms_mean']):.2f} & "
                     f"{float(g('bpso')['peak_gpu_mib']):.0f}")
     return table("tab:rev_cost", "Selector cost with the final score on a Tesla T4 (CIFAR-100 embeddings; STL-10 times "
-                 "differ by a median of 1\\% and at most 8\\% for BPSO-CNPM and greedy). Mean time per call over 30 timed calls after 10 warm-up calls, and peak allocated GPU "
+                 "differ by a median of 1\\% and at most 8\\% for BPSO-CNPM and initialization only). Mean time per call over 30 timed calls after 10 warm-up calls, and peak allocated GPU "
                  "memory for BPSO-CNPM (MiB). Times are in milliseconds. Top-$K$ and Random-$K$ do not use a pool.",
-                 "rrrrrrrr", "$B$ & $P$ & $K$ & BPSO & Greedy & Top-$K$ & Random-$K$ & Memory", body,
+                 "rrrrrrrr", "$B$ & $P$ & $K$ & BPSO & Init.\\ only & Top-$K$ & Random-$K$ & Memory", body,
                  "Distinct pools hold at most $B-1$ images, so pool 511 appears only at $B \\geq 512$.")
 
 
@@ -201,7 +201,7 @@ def screen(root):
         body.append(f"{DNAME[r['d']]}, epoch {r['ep']} & {r['K']} & {r['greedy']:.3f} & {r['swarm']:.3f} & "
                     f"{r['swarm'] - r['greedy']:.3f} & {100 * r['gain']:.1f} & {'yes' if r['passes'] else 'no'} & "
                     f"{100 * r['fnr_g']:.1f} / {100 * r['fnr_s']:.1f}")
-    return table("tab:rev_screen", "Where the swarm could help: greedy start and swarm on frozen embeddings with the whole "
+    return table("tab:rev_screen", "Where the swarm could help: greedy pick and swarm on frozen embeddings with the whole "
                  "batch as the pool (all $P=510$ other views at $B=256$, so both views of each image), 30 seeds and 50 anchors per "
                  "snapshot. Scores are $F$ of "
                  "\\eqref{eq:score} (higher is better). Relative gain is the mean score gain divided by the mean absolute "
